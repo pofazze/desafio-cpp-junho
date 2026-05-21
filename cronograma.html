@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Lançamento · 2º Desafio CPP</title>
+<style>
+  :root{--bg:#0a0a0c;--bg2:#121216;--card:#15151b;--line:#26262f;--gold:#C8A24B;--gold2:#E8C874;--txt:#ECECEC;--mut:#9a9aa5;--green:#6FBF8B;--blue:#5BA8D6;--red:#D6705B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 90px}
+  header{padding:44px 18px 28px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%, rgba(200,162,75,.11), transparent 60%)}
+  .kicker{letter-spacing:.32em;font-size:11px;color:var(--gold);text-transform:uppercase;font-weight:700}
+  h1{font-size:30px;margin:10px 0 6px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mut);font-size:14px;max-width:560px;margin:0 auto}
+  h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:46px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+  .lead{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+  .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+  .member .nm{font-weight:800;color:#fff;font-size:16px}
+  .member .rl{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:2px 0 7px}
+  .member .ds{font-size:13px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .week{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin:11px 0;overflow:hidden}
+  .week .wh{background:var(--bg2);padding:11px 16px;font-weight:800;color:var(--gold2);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .week .wh span{font-size:11px;color:var(--mut);font-weight:600}
+  .week ul{list-style:none;padding:10px 16px}
+  .week li{font-size:14px;margin:7px 0;padding-left:90px;position:relative;min-height:20px}
+  .week li .o{position:absolute;left:0;top:0;font-size:10px;font-weight:800;color:#0a0a0c;background:var(--gold);padding:2px 7px;border-radius:5px}
+  .week li .o.luca{background:var(--blue);color:#fff}.week li .o.vic{background:var(--red);color:#fff}.week li .o.step{background:var(--green);color:#062}.week li .o.rach{background:#C99BD6;color:#201}.week li .o.lari{background:var(--gold2);color:#201}
+  .star{border-color:var(--gold);box-shadow:0 0 0 1px rgba(200,162,75,.22)}
+  .raci td:first-child{font-weight:600}
+  .R{color:var(--gold2);font-weight:800}.A{color:#fff;font-weight:800}.C{color:var(--mut)}
+  .note{font-size:12.5px;color:var(--mut);font-style:italic;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:50px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Mentoria Cirurgião Particular Premium</div>
+  <h1>Cronograma de Lançamento · 2º Desafio</h1>
+  <p class="sub">Do roteiro à venda. Time, demandas e datas — 21/mai a 09/jul. Larissa põe a ordem; todo mundo sabe o que é seu.</p>
+</header>
+<div class="wrap">
+
+<div class="note" style="margin-top:18px">
+  <b>Estratégia do lançamento:</b> a tese é <b>"permissão pra cobrar"</b> — a dor do cirurgião é de identidade, não de dinheiro. Funil: <b>topo</b> (as feridas) gera identificação → <b>meio</b> (matemática + casos) aprofunda o desejo → <b>fundo</b> (autoridade + convite) converte em inscrição. Estratégia completa e roteiros: <a href="estrategia.html" style="color:var(--gold2)">estratégia →</a> · <a href="roteiros.html" style="color:var(--gold2)">banco de roteiros →</a>
+</div>
+
+<h2>O time</h2>
+<div class="team">
+  <div class="member"><div class="nm">Larissa</div><div class="rl">Head de lançamento · ADM</div><div class="ds">Organiza todo o lançamento: times, demandas e produções. Dona do cronograma — é quem põe a ordem e cobra os prazos.</div></div>
+  <div class="member"><div class="nm">Luca (Luquita)</div><div class="rl">Estrategista digital</div><div class="ds">Funil, tráfego, vendas e automações. Ajuda nos entregáveis. Dono da mídia e dos números.</div></div>
+  <div class="member"><div class="nm">Rachel</div><div class="rl">Financeiro</div><div class="ds">Contratos, orçamentos, parte financeira. Validação de reserva e fechamento de contratos no pós-diagnóstico.</div></div>
+  <div class="member"><div class="nm">Stephanie</div><div class="rl">Suporte aos médicos</div><div class="ds">Comunicação interna com os médicos, agendamento de reuniões/diagnósticos e coleta de testemunhos.</div></div>
+  <div class="member"><div class="nm">Victor</div><div class="rl">Designer · Editor</div><div class="ds">Edição dos criativos gravados, artes do desafio e edição dos testemunhos. Identidade visual no padrão CPP.</div></div>
+  <div class="member"><div class="nm">Patrick + Dr. Mateus</div><div class="rl">Sócios · palco</div><div class="ds">Estratégia, copy, gravação, as 5 noites ao vivo, os diagnósticos 1:1 e o pitch. Pé de igualdade.</div></div>
+</div>
+
+<h2>Gravação dos roteiros · 21–24/mai <span style="color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0;font-size:13px">~50 criativos · por setup</span></h2>
+<p class="lead">Gravar em bloco (mesmo cenário/roupa = mais rápido). Os códigos são os roteiros do banco. Patrick + Mateus ajustam a ordem em Santos.</p>
+<table>
+  <tr><th>Dia</th><th>Setup</th><th>Roteiros do banco</th></tr>
+  <tr><td><b>Qui 21</b></td><td>Solo Mateus — confissão / ferida</td><td>R1 · R3 · R7 · R11 · R13 · R17 · N1 · N3 + ganchos</td></tr>
+  <tr><td><b>Sex 22</b></td><td>Solo Patrick — autoridade / matemática / identidade</td><td>R2 · R4 · R6 · R8 · R10 · R12 · R15 · R16 · N2 · N4</td></tr>
+  <tr><td><b>Sáb 23</b></td><td>Patrick — "falando com cada perfil" + variações</td><td>Pato · Urubu · Gavião · Águia (direct-address) + reforços + ganchos</td></tr>
+  <tr><td><b>Dom 24</b></td><td>Dupla na janela — bate-papo / entrevista</td><td>R5 · R9 · R14 · R18 + bate-papos livres</td></tr>
+</table>
+<p class="lead"><b>No ar (a partir de 26/mai):</b> sobem primeiro os de <b>topo</b> (feridas / contraintuitivo) pra testar e baratear o público; conforme aquece, entram os de <b>fundo</b> (autoridade / direto) e o retargeting.</p>
+
+<h2>Linha do tempo</h2>
+<p class="lead">Etiqueta = dono da tarefa. Hoje é 21/mai (qui).</p>
+
+<div class="week star">
+  <div class="wh">Semana 0 · 21–25/mai <span>esta semana · pré-produção</span></div>
+  <ul>
+    <li><span class="o lari">Larissa</span>Monta o board de produção, distribui demandas e trava o cronograma com o time</li>
+    <li><span class="o">P+M</span>Gravam os criativos em Santos (21–24/mai) — banco de roteiros v2 pronto</li>
+    <li><span class="o step">Stephanie</span>Lista e contata os mentorados pra testemunho (começa a coleta)</li>
+    <li><span class="o rach">Rachel</span>Fecha a oferta/condições do desafio e prepara modelo de contrato + link de pagamento</li>
+    <li><span class="o luca">Luca</span>Estrutura a LP de inscrição + automação de boas-vindas</li>
+  </ul>
+</div>
+
+<div class="week">
+  <div class="wh">Semana 1 · 26–31/mai <span>tráfego no ar</span></div>
+  <ul>
+    <li><span class="o vic">Victor</span>Edita o 1º lote de criativos (24–26/mai)</li>
+    <li><span class="o luca">Luca</span><b>26/mai: sobe o tráfego</b> com 8–10 criativos (topo + fundo). Mede CPA, acha os vencedores</li>
+    <li><span class="o step">Stephanie</span>Coleta o 1º lote de testemunhos em vídeo</li>
+    <li><span class="o lari">Larissa</span>Daily curto com o time · destrava gargalo de produção</li>
+  </ul>
+</div>
+
+<div class="week">
+  <div class="wh">Semana 2 · 01–07/jun <span>achar o vencedor e escalar</span></div>
+  <ul>
+    <li><span class="o luca">Luca</span>Escala nos criativos vencedores · mata os caros</li>
+    <li><span class="o vic">Victor</span>Edita testemunhos (lote 1) + 2 criativos novos contra fadiga</li>
+    <li><span class="o step">Stephanie</span>2º lote de testemunhos · prioriza diversidade de nicho</li>
+  </ul>
+</div>
+
+<div class="week">
+  <div class="wh">Semana 3 · 08–14/jun <span>volume</span></div>
+  <ul>
+    <li><span class="o luca">Luca</span>Volume · automação de aquecimento (e-mail/WhatsApp) · grupo do desafio</li>
+    <li><span class="o vic">Victor</span>Artes do desafio (capa, contagem regressiva, lives)</li>
+    <li><span class="o lari">Larissa</span>Checkpoint de meio de captação: inscritos vs meta</li>
+  </ul>
+</div>
+
+<div class="week">
+  <div class="wh">Semana 4 · 15–21/jun <span>aquecimento</span></div>
+  <ul>
+    <li><span class="o luca">Luca</span>Sequência de aquecimento + retargeting (quem viu 50%+ de vídeo topo → fundo)</li>
+    <li><span class="o rach">Rachel</span>Contratos e links de pagamento prontos pra todas as condições</li>
+    <li><span class="o">P+M</span>Fecham o roteiro fino das 5 noites</li>
+  </ul>
+</div>
+
+<div class="week">
+  <div class="wh">Semana 5 · 22–27/jun <span>reta final</span></div>
+  <ul>
+    <li><span class="o luca">Luca</span>Retargeting pesado · última captação</li>
+    <li><span class="o">P+M</span>Ensaio das 5 noites · revisão do pitch e do fechamento</li>
+    <li><span class="o step">Stephanie</span>Organiza sala/Zoom, lista de inscritos, lembretes</li>
+    <li><span class="o lari">Larissa</span>Checklist final de lançamento · tudo de pé</li>
+  </ul>
+</div>
+
+<div class="week star">
+  <div class="wh">O DESAFIO · 28/jun–02/jul <span>5 noites ao vivo</span></div>
+  <ul>
+    <li><span class="o">P+M</span>Noites 1→5 ao vivo (Dom→Qui) · jornada da ferida à decisão</li>
+    <li><span class="o">P+M</span>Drip: noites 2, 3 e 4 abrem 8 vagas de diagnóstico cada</li>
+    <li><span class="o step">Stephanie</span>Agenda os 24 diagnósticos · confirma presença · organiza a fila</li>
+    <li><span class="o rach">Rachel</span>Valida as reservas em tempo real</li>
+    <li><span class="o luca">Luca</span>Tráfego de última chamada + retargeting de inscrito ausente</li>
+    <li><span class="o vic">Victor</span>Cortes diários da live pra alimentar stories/retargeting</li>
+  </ul>
+</div>
+
+<div class="week star">
+  <div class="wh">Diagnósticos + fechamento · 30/jun–09/jul <span>onde a venda acontece</span></div>
+  <ul>
+    <li><span class="o">P+M</span>24 diagnósticos 1:1 (Ter 30/jun, Qua 01/jul, Qui 02/jul)</li>
+    <li><span class="o rach">Rachel</span>Fecha contratos e pagamentos · acompanha parcelados</li>
+    <li><span class="o step">Stephanie</span>Onboarding dos novos mentorados · agenda 1ª sessão</li>
+    <li><span class="o lari">Larissa</span>Fechamento do lançamento: números reais vs meta · retrospectiva</li>
+  </ul>
+</div>
+
+<h2>Matriz de responsabilidade (RACI)</h2>
+<p class="lead"><span class="R">R</span> = faz · <span class="A">A</span> = responde pelo resultado · <span class="C">C</span> = consultado</p>
+<table class="raci">
+  <tr><th>Frente</th><th>Patrick</th><th>Mateus</th><th>Larissa</th><th>Luca</th><th>Rachel</th><th>Steph</th><th>Victor</th></tr>
+  <tr><td>Copy / roteiros</td><td class="R">R/A</td><td class="C">C</td><td>—</td><td class="C">C</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td>Gravação criativos</td><td class="R">R</td><td class="R">R</td><td class="A">A</td><td>—</td><td>—</td><td>—</td><td class="C">C</td></tr>
+  <tr><td>Edição / artes</td><td>—</td><td>—</td><td class="A">A</td><td class="C">C</td><td>—</td><td>—</td><td class="R">R</td></tr>
+  <tr><td>Tráfego / mídia</td><td class="C">C</td><td>—</td><td class="C">C</td><td class="R">R/A</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td>Funil / LP / automação</td><td>—</td><td>—</td><td class="C">C</td><td class="R">R/A</td><td>—</td><td>—</td><td class="C">C</td></tr>
+  <tr><td>Testemunhos</td><td>—</td><td class="C">C</td><td class="A">A</td><td>—</td><td>—</td><td class="R">R</td><td class="R">R</td></tr>
+  <tr><td>Financeiro / contratos</td><td class="C">C</td><td class="C">C</td><td class="C">C</td><td>—</td><td class="R">R/A</td><td>—</td><td>—</td></tr>
+  <tr><td>Suporte / agendamento</td><td>—</td><td>—</td><td class="C">C</td><td>—</td><td class="C">C</td><td class="R">R/A</td><td>—</td></tr>
+  <tr><td>As 5 noites / pitch</td><td class="R">R</td><td class="R">R</td><td class="A">A</td><td class="C">C</td><td>—</td><td class="C">C</td><td class="C">C</td></tr>
+  <tr><td>Coordenação geral</td><td class="C">C</td><td class="C">C</td><td class="R">R/A</td><td class="C">C</td><td class="C">C</td><td class="C">C</td><td class="C">C</td></tr>
+</table>
+
+<h2>Plano de testemunhos</h2>
+<p class="lead">Combustível da noite 3 (casos reais) + criativos de prova. Meta: ~12 vídeos fortes (30–60s), com <b>nome + especialidade + cidade + número real</b> e o antes/depois da vida.</p>
+<p class="lead"><b>Fluxo:</b> Stephanie agenda → mentorado grava (ou Victor capta) → Victor edita no padrão CPP → entra na noite 3 e nos criativos de fundo.</p>
+<div class="note">A lista nominal dos ~12 mentorados priorizados (com nicho e o número a confirmar de cada um) está no documento interno do time — Stephanie conduz a coleta a partir dela.</div>
+
+<footer>
+  Cronograma de Lançamento · 2º Desafio Cirurgião Particular Premium · 21/05/2026<br>
+  Material de trabalho do time
+</footer>
+</div>
+</body>
+</html>
