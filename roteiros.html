@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Roteiros v2 · Desafio CPP Junho/2026</title>
+<style>
+  :root{--bg:#0a0a0c;--bg2:#121216;--card:#15151b;--line:#26262f;--gold:#C8A24B;--gold2:#E8C874;--txt:#ECECEC;--mut:#9a9aa5;--ps:#5BA8D6;--mj:#C8A24B;--duo:#A77BD6;--red:#D6705B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:840px;margin:0 auto;padding:0 18px 90px}
+  header{padding:44px 18px 28px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%, rgba(200,162,75,.11), transparent 60%)}
+  .kicker{letter-spacing:.32em;font-size:11px;color:var(--gold);text-transform:uppercase;font-weight:700}
+  h1{font-size:30px;margin:10px 0 6px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mut);font-size:14px;max-width:580px;margin:0 auto}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .pill{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12px}
+  .pill b{color:var(--gold2)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(10,10,12,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 -18px 6px;overflow-x:auto;white-space:nowrap}
+  nav a{display:inline-block;color:var(--mut);text-decoration:none;font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;margin:0 4px}
+  nav a:first-child{margin-left:18px} nav a:last-child{margin-right:18px}
+  nav a:hover{color:var(--gold2);border-color:var(--gold)}
+  h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:46px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+  h2 .n{color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px;font-size:13px}
+  .lead{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+  .principles{background:linear-gradient(180deg,rgba(200,162,75,.07),transparent);border:1px solid rgba(200,162,75,.22);border-radius:12px;padding:14px 18px;margin:10px 0;font-size:13.5px}
+  .principles b{color:var(--gold2)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:13px 0}
+  .card .top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .id{font-size:12px;color:var(--mut);font-weight:700}
+  .who{font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+  .who.ps{background:rgba(91,168,214,.14);color:var(--ps);border:1px solid rgba(91,168,214,.35)}
+  .who.mj{background:rgba(200,162,75,.14);color:var(--mj);border:1px solid rgba(200,162,75,.4)}
+  .who.duo{background:rgba(167,123,214,.14);color:var(--duo);border:1px solid rgba(167,123,214,.38)}
+  .tag{font-size:10px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  .tag.w{color:var(--red);border-color:rgba(214,112,91,.35)}
+  .tag.s{color:var(--ps)}
+  .dur{font-size:11px;color:var(--mut);margin-left:auto}
+  .title{font-weight:700;font-size:16px;color:#fff;margin-bottom:9px}
+  .gancho{background:var(--bg2);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 14px;margin:8px 0;font-size:16px;line-height:1.5}
+  .gancho b{color:var(--gold2)}
+  .label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin:12px 0 3px}
+  .corpo{font-size:15px;color:var(--txt)}
+  .cta{font-size:13.5px;color:var(--gold2);background:rgba(200,162,75,.07);border:1px dashed rgba(200,162,75,.3);border-radius:8px;padding:9px 12px;margin-top:11px}
+  .niche{border-left:3px solid var(--gold)}
+  .perfil-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:18px;margin:13px 0}
+  .perfil-card h3{color:#fff;font-size:17px;margin-bottom:3px}
+  .perfil-card .who-pain{color:var(--red);font-size:12.5px;font-style:italic;margin-bottom:9px}
+  .hooks li{margin:6px 0;list-style:none;padding-left:18px;position:relative;font-size:14px}
+  .hooks li:before{content:"›";position:absolute;left:0;color:var(--gold)}
+  .warn{color:#E8B45B}
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:50px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Mentoria Cirurgião Particular Premium</div>
+  <h1>Banco de Roteiros · v2 profundo</h1>
+  <p class="sub">Copy que acerta o coração do cirurgião. Cada roteiro nasce de uma ferida real (Pato · Urubu · Gavião · Águia) e termina em permissão. Voz Patrick + Mateus.</p>
+  <div class="meta">
+    <span class="pill">Desafio <b>28/jun→02/jul</b></span>
+    <span class="pill">Tese: <b>permissão pra cobrar</b></span>
+    <span class="pill">No ar <b>26/mai</b></span>
+  </div>
+</header>
+<nav>
+  <a href="#regras">Princípios</a>
+  <a href="#ferida">A · A Ferida</a>
+  <a href="#prova">B · A Prova</a>
+  <a href="#decisao">C · A Decisão</a>
+  <a href="#nicho">D · 4 Nichos</a>
+  <a href="#perfil">E · Cada perfil</a>
+  <a href="#ganchos">Ganchos</a>
+</nav>
+<div class="wrap">
+
+<h2 id="regras">Como ler este banco</h2>
+<div class="principles">
+A dor do cirurgião <b>não é dinheiro — é identidade</b>: a colisão entre o sacerdócio que ele jurou, a técnica de elite que ele construiu, e o empresário que ninguém deixou ele ser. Toda copy aqui obedece 5 ossos:
+<br><br>
+<b>1.</b> Começa por uma <b>cena</b>, não por uma promessa &nbsp;·&nbsp; <b>2.</b> Nomeia a <b>vergonha</b> em voz alta &nbsp;·&nbsp; <b>3.</b> <b>Honra o chamado</b> antes de falar de dinheiro &nbsp;·&nbsp; <b>4.</b> Número é prova, história é emoção &nbsp;·&nbsp; <b>5.</b> Termina em <b>permissão</b>, não em pressão.
+<br><br>
+<span class="lead">Cada card traz: quem fala · o formato · a ferida que ataca · a etapa do funil. Gravem 2-3 takes soltando a fala de verdade — o esqueleto é só o trilho.</span>
+</div>
+
+<!-- BLOCO A -->
+<h2 id="ferida">A · A FERIDA <span class="n">topo de funil · identificação · parar o scroll</span></h2>
+<p class="lead">Os mais importantes. Não vendem nada — fazem o cirurgião se reconhecer e baixar a guarda. É aqui que mora a emoção.</p>
+
+<div class="card">
+  <div class="top"><span class="id">R1</span><span class="who mj">Mateus</span><span class="tag">Confissão</span><span class="tag w">Urubu</span><span class="dur">~60s</span></div>
+  <div class="title">O filho que dormiu esperando</div>
+  <div class="gancho"><b>"23h. Você terminou a última cirurgia do dia. O corredor do hospital está vazio. Você abre o celular e vê: seu filho dormiu te esperando. De novo."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Eu vivi isso por anos. Operava quinze vezes no mês, chegava em casa com o jantar frio, e mesmo assim a conta não fechava. E sabe o que doía mais? Não era o dinheiro. Era a sensação de estar trocando a única coisa que não volta — o tempo com quem eu amo — por um volume que não me levava a lugar nenhum. Um dia eu fiz a conta e travei: quase tudo que eu operava era convênio. Não foi falta de técnica. Foi que ninguém nunca tinha me dado permissão pra cobrar pelo que eu já entregava.</div>
+  <div class="cta">👉 Se você se reconheceu, a noite 1 do nosso desafio é pra você. Não é sobre operar mais. É sobre parar de trocar a sua vida por migalha. Cirurgião Particular Premium. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R2</span><span class="who ps">Patrick</span><span class="tag">Identidade</span><span class="tag w">Transversal</span><span class="dur">~45s</span></div>
+  <div class="title">A vergonha que ninguém te disse que você tem</div>
+  <div class="gancho"><b>"Você tem vergonha de cobrar pelo que você faz. E eu sei exatamente quem plantou isso em você."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Foram os professores que você mais admirava. Os mestres que você mais respeitava na faculdade. Foram eles que te ensinaram, nas entrelinhas, que médico de verdade não pensa em dinheiro — que cobrar bem é trair o juramento. Por isso é tão difícil de tirar. Mas escuta: medicina é sacerdócio, sim. E sacerdócio merece prosperar. Você não precisa escolher entre ser um bom médico e ser um médico próspero. Essa escolha é mentira. E ela está te custando caro.</div>
+  <div class="cta">👉 No desafio a gente devolve a permissão que tiraram de você. CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R3</span><span class="who mj">Mateus</span><span class="tag">Confissão</span><span class="tag w">Urubu</span><span class="dur">~45s</span></div>
+  <div class="title">"Ano que vem eu saio"</div>
+  <div class="gancho"><b>"Há quantos anos você diz que ano que vem você vai sair do convênio?"</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Eu falei isso por dez anos. Todo dezembro eu prometia: ano que vem é o ano. E o ano que vem virava mais um ano operando muito, ganhando pouco e me metendo em dívida — o dinheiro caía na conta e parecia mágica, porque sumia na hora. O perigo do Urubu é esse: a agenda cheia te anestesia. Você acha que tá indo bem porque tá ocupado. Quando eu finalmente saí, descobri o contrário do que eu temia: o consultório encheu mais. O convênio precisa de você. Você não precisa dele.</div>
+  <div class="cta">👉 Te mostro a saída com segurança, sem a casa cair. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R4</span><span class="who ps">Patrick</span><span class="tag">Contraintuitivo</span><span class="tag w">Pato</span><span class="dur">~35s</span></div>
+  <div class="title">Tecnicamente impecável. E invisível.</div>
+  <div class="gancho"><b>"Você sabia que o ovo do pato é quinze vezes mais nutritivo que o da galinha? Mas é a galinha que cacareja. Por isso você só conhece o ovo da galinha."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Tem cirurgião extraordinário, consagrado, tecnicamente impecável — que a própria cidade não sabe que existe. Conhecem ele pela lista do plano, pelo CRM. E ele acha que isso é normal, porque olha pro lado e vê todos os colegas iguais. Não é normal. Quantas vidas você deixou de abençoar porque teve receio de se apresentar? Não é sobre fazer dancinha — cirurgião não faz dancinha. É sobre, com elegância, deixar a sociedade saber quem você é.</div>
+  <div class="cta">👉 Posicionamento premium pra cirurgião sério. Desafio CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R5</span><span class="who duo">Dupla · janela</span><span class="tag">Entrevista</span><span class="tag w">Gavião</span><span class="dur">~50s</span></div>
+  <div class="title">"Quem fecha as suas cirurgias?"</div>
+  <div class="gancho"><b>PS: "Mateus, deixa eu te perguntar uma coisa que dói. Quando o paciente decide operar, quem fecha? Você ou a secretária?"</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">MJ: "Olha, durante anos foi a secretária. Eu fazia toda a consulta perfeita e, na hora do valor, mandava ela passar um PDF." PS: "E o que acontecia?" MJ: "O paciente esfriava e sumia. Eu tava entregando o faturamento da minha clínica na mão de uma pessoa que não ganha comissão e não paga os meus boletos." PS: "E hoje?" MJ: "Hoje eu fecho 90%. Porque entendi que ninguém — ninguém — transmite o valor do que eu faço tão bem quanto eu mesmo."</div>
+  <div class="cta">👉 No desafio você aprende a fechar você mesmo, sem travar. CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R6</span><span class="who ps">Patrick</span><span class="tag">Identidade</span><span class="tag w">Transversal</span><span class="dur">~40s</span></div>
+  <div class="title">O julgamento do colega no almoço</div>
+  <div class="gancho"><b>"Você dá desconto na sua cirurgia não porque o paciente pediu. Você dá desconto por medo do que o colega da sala ao lado vai falar de você no almoço."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">"Vão dizer que eu vendi a alma." "Vão falar que eu virei mercenário." Então você abaixa o preço, segura o que é seu, e quem paga a conta é a sua família. Enquanto isso, o colega tecnicamente pior — que você despreza em público — fatura três vezes mais e dorme tranquilo. A diferença entre vocês dois não é a mão. É que ele se deu a permissão que você ainda não se deu.</div>
+  <div class="cta">👉 Pare de descontar por medo. Desafio Cirurgião Particular Premium. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R7</span><span class="who mj">Mateus</span><span class="tag">Maior Erro</span><span class="tag w">Gavião</span><span class="dur">~40s</span></div>
+  <div class="title">Liguei a torneira com o balde furado</div>
+  <div class="gancho"><b>"Eu já gastei dezoito mil reais por mês em marketing e marquei zero consulta. Comprei um carro e joguei no lixo."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">O erro não foi gastar. Foi ligar a torneira do marketing com o balde cheio de furo: sem posicionamento, sem preço definido, com a secretária despreparada recebendo o lead. O paciente chegava e a gente vazava ele em cada ponto de contato. Não adianta atrair se você não sabe converter. Marketing sem método não é investimento — é prejuízo com nota fiscal.</div>
+  <div class="cta">👉 Te ensino a tapar os furos antes de abrir a torneira. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R8</span><span class="who ps">Patrick</span><span class="tag">Identidade</span><span class="tag w">Águia</span><span class="dur">~40s</span></div>
+  <div class="title">O dinheiro volta. O tempo, não.</div>
+  <div class="gancho"><b>"Você já chegou. Fatura bem, é referência na sua cidade. Então por que ainda sente um vazio quando o dia acaba?"</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Porque o teto da sua receita hoje é a sua própria hora de cirurgia. Você não consegue ganhar mais sem operar mais — e operar mais significa mais aniversário perdido, mais jantar adiado, mais "papai chega tarde". Existe outro nível: quando o seu método, o seu nome e o seu time trabalham por você, e você escolhe operar porque ama, não porque precisa. Isso se chama previsibilidade. E é o que separa quem trabalha pela vida de quem é dono dela.</div>
+  <div class="cta">👉 De referência local a autoridade nacional — sem operar uma cirurgia a mais. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<!-- BLOCO B -->
+<h2 id="prova">B · A PROVA <span class="n">meio de funil · matemática + casos · aprofunda o desejo</span></h2>
+<p class="lead">Depois que ele se reconheceu, mostra que a virada é real e tem método. Número como prova, história como emoção.</p>
+
+<div class="card">
+  <div class="top"><span class="id">R9</span><span class="who duo">Dupla</span><span class="tag">Matemática</span><span class="tag w">Urubu</span><span class="dur">~45s</span></div>
+  <div class="title">90% da sua vida pra 10% do seu resultado</div>
+  <div class="gancho"><b>"Pega o seu último mês. Conta quantas cirurgias foram convênio e quantas foram particular. Agora compara o que cada grupo te deixou no bolso. Essa conta vai te tirar o sono."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Na maioria dos cirurgiões, uma ou duas particulares por mês rendem igual ou mais que todas as de convênio juntas. Ou seja: você dedica 90% do seu tempo, da sua energia e da sua saúde pra 10% do seu resultado. Não é opinião. É a matemática da sua própria agenda. Imagina inverter isso: menos volume, mais valor, mais tempo em casa. Não é sonho. É reorganização.</div>
+  <div class="cta">👉 A gente reconstrói essa agenda com você no desafio. CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R10</span><span class="who ps">Patrick</span><span class="tag">Matemática</span><span class="tag s">Ancoragem</span><span class="dur">~40s</span></div>
+  <div class="title">Por que o seu preço baixo afasta o paciente certo</div>
+  <div class="gancho"><b>"Te dou um presente de cinquenta mil ou um de cinco mil. Qual você quer? O de cinquenta. Por quê? Porque é melhor. E por que é melhor? Porque é mais caro."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Olha que doideira: o preço comunica valor antes de você abrir a boca. O paciente que pede orçamento e vê uma cirurgia por cinco mil e outra por cinquenta sente na pele — o de cinco mil não vai fazer a mesma coisa. Quando você cobra barato achando que ajuda, você na verdade diz pro paciente premium: "não confie em mim". O convênio te acostumou a cobrar R$100. Esse é o feitiço. O desafio quebra ele.</div>
+  <div class="cta">👉 Aprenda a precificar sem culpa e sem medo. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R11</span><span class="who mj">Mateus</span><span class="tag">Case</span><span class="tag s">Encantamento</span><span class="dur">~35s</span></div>
+  <div class="title">O nome que mudou o meu fechamento</div>
+  <div class="gancho"><b>"No dia em que eu dei um nome ao que eu fazia, eu parei de brigar por preço. Hoje fecho 90% e ninguém pede desconto."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Eu criei o "Protocolo Quadril 360". Mesmo procedimento, mesma mão — mas agora com nome, método e alma. O paciente parou de comparar porque não existe igual no mercado. Ninguém paga premium por algo sem nome e sem alma. Você não vende a cirurgia. Você vende o que ela devolve: andar, dormir sem dor, voltar a viver. Dá um nome a isso.</div>
+  <div class="cta">👉 Como criar o seu protocolo autoral, no desafio. CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R12</span><span class="who ps">Patrick</span><span class="tag">Instagram</span><span class="tag s">Atração</span><span class="dur">~35s</span></div>
+  <div class="title">Chocolate no anzol</div>
+  <div class="gancho"><b>"Você gosta de chocolate, mas não bota chocolate no anzol pra pescar. Por quê? Porque o peixe não gosta de chocolate."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Seu conteúdo não converte porque você posta o que ficou bonito pra você — termo técnico, congresso, artigo. Mas você não opera outros médicos. Você opera pacientes que precisam se conectar com gente, não com prótese e artrose. Fale a dor dele, mostre a transformação, o antes e depois da vida. Aí ele morde a isca. Instagram não é rede social — é a maior rede de atração de pacientes que existe.</div>
+  <div class="cta">👉 Marketing de atração pra cirurgião, no desafio. CPP. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R13</span><span class="who mj">Mateus</span><span class="tag">Contraintuitivo</span><span class="tag w">Urubu</span><span class="dur">~30s</span></div>
+  <div class="title">Cidade pequena é vantagem</div>
+  <div class="gancho"><b>"'Minha cidade é pequena demais pra cobrar caro.' Mentira. Cidade pequena é a sua maior vantagem — e quase ninguém usa."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Quando comecei, entre Santos e São Paulo, Santos virou referência primeiro: menos concorrência, mais fácil de virar nome. Em cidade média você tem um oligopólio de cinco, dez cirurgiões — e o primeiro que se posicionar de verdade vira monopólio narrativo. A dor que você resolve existe em qualquer lugar. Falta você ser lembrado por ela.</div>
+  <div class="cta">👉 Te mostro como virar A referência da sua cidade. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R14</span><span class="who duo">Dupla</span><span class="tag">Ranking</span><span class="tag w">Gavião</span><span class="dur">~40s</span></div>
+  <div class="title">O que separa o cirurgião de R$30k do de R$300k</div>
+  <div class="gancho"><b>"Dois cirurgiões, mesma especialidade, mesma técnica. Um fatura trinta mil, o outro trezentos. Não é a mão. São três coisas."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Um: o de trezentos se posiciona como referência — o mercado sabe quem ele é. Dois: ele cobra pela transformação, não pelo procedimento. Três: ele tem previsibilidade — sabe de onde vem o próximo paciente, não depende de sorte nem de indicação solta. O de trinta mil acha que precisa operar mais. O de trezentos entendeu que precisa ser lembrado melhor. A boa notícia: ninguém nasce no segundo grupo. Vira.</div>
+  <div class="cta">👉 A gente te leva pro segundo grupo no desafio. CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<!-- BLOCO C -->
+<h2 id="decisao">C · A DECISÃO <span class="n">fundo de funil · autoridade + convite · converte em inscrição</span></h2>
+<p class="lead">Pra quem já está quente. Aqui sim a promessa, a credencial e o convite direto.</p>
+
+<div class="card">
+  <div class="top"><span class="id">R15</span><span class="who ps">Patrick</span><span class="tag">Autoridade</span><span class="tag s">Promessa</span><span class="dur">~55s</span></div>
+  <div class="title">O vendedor e o cirurgião</div>
+  <div class="gancho"><b>"O que acontece quando você junta quem escalou times que venderam bilhões com um dos maiores cirurgiões de quadril do Brasil?"</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Meu nome é Patrick Suyti, sou expert em vendas comportamentais. Meu sócio é o Dr. Mateus Jeronimo, que aplicou vendas na medicina, saiu do convênio e transformou a própria realidade. Sozinho, eu seria só um estrategista. Sozinho, ele seria só mais um cirurgião excelente. Juntos, a gente é a permissão que faltou: o vendedor que respeita o médico, e o médico que provou que dá pra prosperar sem trair o chamado. Em 5 noites ao vivo, montamos com você o plano completo: posicionamento, precificação, captação e 30 dias de ação.</div>
+  <div class="cta">👉 Desafio Cirurgião Particular Premium. 28/jun a 02/jul. Exclusivo pra cirurgiões. Clica em Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R16</span><span class="who ps">Patrick</span><span class="tag">Direto</span><span class="tag s">Pra quem</span><span class="dur">~35s</span></div>
+  <div class="title">Esse desafio é pra você se…</div>
+  <div class="gancho"><b>"Vou ser direto. Esse desafio é pra você se pelo menos uma dessas frases é a sua."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Se você opera muito e ganha pouco. Se o convênio decide o seu preço. Se você tem vergonha de cobrar pelo que faz. Se a sua secretária fecha as suas cirurgias. Se você sente que sua técnica vale muito mais do que você recebe. Se a sua família te vê menos do que devia. Marcou uma? A gente precisa conversar nas próximas 5 noites.</div>
+  <div class="cta">👉 28/jun, ao vivo. Entrada R$97. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R17</span><span class="who mj">Mateus</span><span class="tag">Inverso</span><span class="tag s">Filtro</span><span class="dur">~35s</span></div>
+  <div class="title">Como continuar exatamente onde você está</div>
+  <div class="gancho"><b>"Se você quer continuar do jeito que está, eu te ensino. É fácil, e a maioria já faz."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Continue deixando o convênio decidir seu preço. Continue dando desconto por medo do colega. Continue mandando a secretária fechar por PDF. Continue com o Instagram fechado, invisível na sua cidade. Continue dizendo "ano que vem eu saio". Pronto: daqui a cinco anos você está exatamente aqui, só mais cansado. Agora, se bateu um incômodo agora — talvez seja hora de fazer diferente.</div>
+  <div class="cta">👉 O caminho contrário começa dia 28/jun. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="id">R18</span><span class="who duo">Dupla</span><span class="tag">Direto</span><span class="tag s">Entregáveis</span><span class="dur">~35s</span></div>
+  <div class="title">O que você sai sabendo em 5 noites</div>
+  <div class="gancho"><b>"Você não sai desse desafio com motivação. Sai com um plano pronto pra rodar na segunda-feira."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Noite 1: posicionamento e a permissão pra cobrar. Noite 2: a matemática que liberta a sua agenda. Noite 3: marketing de atração e casos reais de cirurgiões que fizeram a virada. Noite 4: como montar e precificar a sua oferta. Noite 5: o plano de 30 dias pra colocar tudo de pé. Cinco noites, ao vivo, com a gente do seu lado.</div>
+  <div class="cta">👉 28/jun a 02/jul · entrada R$97. Saiba Mais.</div>
+</div>
+
+<!-- BLOCO D -->
+<h2 id="nicho">D · 4 roteiros por nicho <span class="n">os top nichos · cada um pela sua dor específica</span></h2>
+<p class="lead">Mesma tese, ferida ajustada à especialidade (atrito real do ICP). <span class="warn">Trocáveis por Bariátrica, Ginecologia/FIV, Neuro ou Tricologia — todos têm caso real na base.</span></p>
+
+<div class="card niche">
+  <div class="top"><span class="id">N1</span><span class="who mj">Mateus</span><span class="tag">Ortopedia</span><span class="dur">~45s</span></div>
+  <div class="title">Ortopedia · "a tabela que te trata como peão"</div>
+  <div class="gancho"><b>"Ortopedista: a artroplastia que você faz vale vinte e cinco mil no particular. O convênio te paga mil e quinhentos pela mesma cirurgia, com a mesma responsabilidade. E ainda te escolhe pela ordem alfabética da lista."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Você é um em cada três cirurgiões que mais sofrem com isso — porque na ortopedia o paciente raramente "indica o ortopedista" como indica o pediatra. Sem marca pessoal, você vira commodity, e a tabela te trata como peão de luxo. Eu sou ortopedista de quadril. Eu vivi isso. E a saída não foi operar mais — foi virar referência e cobrar pelo que a minha mão já entregava.</div>
+  <div class="cta">👉 Desafio Cirurgião Particular Premium. Pra ortopedista que cansou da tabela. 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card niche">
+  <div class="top"><span class="id">N2</span><span class="who ps">Patrick</span><span class="tag">Plástica</span><span class="dur">~40s</span></div>
+  <div class="title">Plástica · "técnica de verdade num mar de Insta-plástica"</div>
+  <div class="gancho"><b>"Cirurgião plástico: você passou doze anos estudando e divide o feed com gente que aprendeu a operar em curso de fim de semana — mas vende melhor que você."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">Dói porque você sabe que a sua técnica é superior. Mas o paciente não compra técnica — ele compra confiança, posicionamento e narrativa. Enquanto você tem pudor de aparecer, o "Insta-plástico" sem casuística enche a agenda. A boa notícia: quando um técnico de verdade aprende a se posicionar com elegância, ele não compete — ele domina. Porque ele tem o que o outro não tem: resultado de verdade.</div>
+  <div class="cta">👉 Posicionamento premium pra quem tem técnica de verdade. Desafio CPP. Saiba Mais.</div>
+</div>
+
+<div class="card niche">
+  <div class="top"><span class="id">N3</span><span class="who mj">Mateus</span><span class="tag">Vascular</span><span class="dur">~40s</span></div>
+  <div class="title">Vascular · "dois mundos, um preço errado"</div>
+  <div class="gancho"><b>"Cirurgião vascular: você vive em dois mundos. A varizes que o convênio paga uma miséria, e o lipedema que muda a vida de uma mulher — e que você ainda cobra com medo."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">A paciente de lipedema passou anos sendo chamada de "gorda que não emagrece", humilhada por médico que não entendia o caso dela. Quando ela te encontra, você não devolve só pernas — devolve dignidade. Isso não tem preço de tabela. Tem um cirurgião nosso, vascular, que entendeu isso e saiu do convênio de vez. A diferença não foi a técnica. Foi a permissão pra cobrar pelo que ele transforma.</div>
+  <div class="cta">👉 Desafio CPP. Pra vascular que cuida e ainda cobra com medo. 28/jun. Saiba Mais.</div>
+</div>
+
+<div class="card niche">
+  <div class="top"><span class="id">N4</span><span class="who ps">Patrick</span><span class="tag">Urologia</span><span class="dur">~40s</span></div>
+  <div class="title">Urologia · "saúde do homem é tabu — e tabu é oportunidade"</div>
+  <div class="gancho"><b>"Urologista: o homem demora anos pra procurar você. Chega com vergonha, escondido até da esposa. E aí você atende ele em três minutos de convênio e manda embora."</b></div>
+  <span class="label">Corpo</span>
+  <div class="corpo">O paciente premium de urologia não quer fila, não quer sala cheia, não quer pressa. Ele quer discrição, tempo e confiança — e paga muito bem por isso. A robótica, a saúde do homem, a longevidade masculina: é um dos mercados que mais cresce, e quase ninguém se posiciona direito nele. Quem ocupar esse lugar com autoridade e cuidado vira referência regional rápido. O espaço está aberto.</div>
+  <div class="cta">👉 Posicionamento premium pra urologia. Desafio CPP, 28/jun. Saiba Mais.</div>
+</div>
+
+<!-- BLOCO E -->
+<h2 id="perfil">E · Falando com cada perfil <span class="n">olhando no olho · a ferida exata (ICP)</span></h2>
+<p class="lead">Direct-address: Patrick (ou Mateus) fala com UM cirurgião, nomeando a ferida exata daquele perfil. Use o gatilho que MEXE, nunca o que QUEIMA.</p>
+
+<div class="perfil-card">
+  <h3>🦆 Pato — invisibilidade</h3>
+  <div class="who-pain">MEXE: "te apresentar com elegância" · QUEIMA: "vire influencer", "faça dancinha"</div>
+  <div class="corpo">"Você é excelente. Dedicado. E ninguém na sua cidade sabe que você existe. Te conhecem pela lista do plano, não pelo seu nome. Não é porque você não merece — é porque você teve receio de aparecer. E enquanto você se esconde, gente com metade da sua técnica abençoa as vidas que deviam ser suas. Você não precisa fazer palhaçada. Precisa, com dignidade, deixar a sua cidade saber quem você é."</div>
+</div>
+
+<div class="perfil-card">
+  <h3>🦅 Urubu — prisão dourada</h3>
+  <div class="who-pain">MEXE: "um canal previsível pra reduzir o plantão" · QUEIMA: "saia já do convênio", "crie conteúdo todo dia"</div>
+  <div class="corpo">"Você não precisa virar influencer. E não precisa largar o convênio amanhã e arriscar a casa. Você precisa de UM canal previsível de paciente particular — quatro cirurgias particulares por mês já equivalem a vinte e cinco de tabela. Aí, com o caixa firme, você corta plantão aos poucos, no seu tempo. Não é ruptura. É uma ponte. E do outro lado tem a vida que você adiou por dez anos dizendo 'ano que vem'."</div>
+</div>
+
+<div class="perfil-card">
+  <h3>🦉 Gavião — potencial frustrado</h3>
+  <div class="who-pain">MEXE: "cobrar pelo que já entrega" + "sistema, não esforço" · QUEIMA: "gestão básica", "dobra em 90 dias"</div>
+  <div class="corpo">"Você já entrega cinco mil reais de cuidado por oitocentos. Você já está no jogo — só que num mês fecha doze cirurgias e no outro só quatro, porque depende de indicação e de algoritmo. Isso não é falta de capacidade. É falta de sistema — a única coisa que a faculdade nunca te ensinou. Você não vai escalar operando mais. Vai escalar quando parar de depender de sorte. A permissão pra cobrar pelo que vale, você já merece. Falta a estrutura."</div>
+</div>
+
+<div class="perfil-card">
+  <h3>🦅 Águia — teto e legado</h3>
+  <div class="who-pain">MEXE: "autoridade nacional sem operar mais" + "legado" · QUEIMA: "mude sua vida", casos de iniciante, ROI rápido</div>
+  <div class="corpo">"Você já é referência. Mas a sua receita ainda tem um teto: a sua própria hora de cirurgia. Pra ganhar mais, você opera mais — e troca tempo com a sua família por faturamento. Existe outro nível: empacotar o seu método, ter o seu nome carregado por outros, faturar sem estar na sala. E tem a pergunta que ninguém te faz: daqui a vinte anos, quem herda o que você construiu? Técnica te trouxe até aqui. Legado é outro jogo — e a gente joga junto."</div>
+</div>
+
+<!-- HOOKS -->
+<h2 id="ganchos">Banco de ganchos profundos <span class="n">primeiros 3 segundos · solte e desenvolva</span></h2>
+<ul class="hooks">
+  <li>"Você não está cansado de trabalhar. Está cansado de não ser reconhecido pelo que vale."</li>
+  <li>"O que me assusta não é o barulho dos maus médicos. É o silêncio dos bons." (Martin Luther King)</li>
+  <li>"Você jurou salvar vidas. Não jurou voto de pobreza. Alguém enfiou esse voto no meio sem te avisar."</li>
+  <li>"Tem paciente passando pela dor que você resolve, agora, operando com quem é pior que você. Por quê? Porque ele não te achou."</li>
+  <li>"Você cobra menos que o cara que instala o seu ar condicionado. E ele leva duas horas."</li>
+  <li>"Fila de espera não é status. É falta de gestão."</li>
+  <li>"Você devolve movimento, autoestima, vida. Quanto vale isso? Você cobra como se valesse R$100."</li>
+  <li>"Médico que não conhece o próprio faturamento é peão de luxo do dono do hospital."</li>
+  <li>"Sua técnica não está em dúvida. A sua permissão pra cobrar por ela, sim."</li>
+  <li>"Daqui a cinco anos você vai estar exatamente onde está. Só mais cansado. A não ser que mude algo agora."</li>
+  <li>"O paciente não compra a cirurgia. Compra voltar a dormir sem dor."</li>
+  <li>"Você não precisa escolher entre ser um bom médico e ser um médico próspero."</li>
+</ul>
+
+<footer>
+  Banco de Roteiros · v2 profundo · 2º Desafio Cirurgião Particular Premium · 21/05/2026<br>
+  Patrick Suyti + Dr. Mateus Jeronimo · material de trabalho do time
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia · 2º Desafio CPP</title>
+<style>
+  :root{--bg:#0a0a0c;--bg2:#121216;--card:#15151b;--line:#26262f;--gold:#C8A24B;--gold2:#E8C874;--txt:#ECECEC;--mut:#9a9aa5;--red:#D6705B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:800px;margin:0 auto;padding:0 18px 90px}
+  header{padding:46px 18px 30px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%, rgba(200,162,75,.12), transparent 60%)}
+  .kicker{letter-spacing:.32em;font-size:11px;color:var(--gold);text-transform:uppercase;font-weight:700}
+  h1{font-size:32px;margin:12px 0 8px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mut);font-size:14px;max-width:540px;margin:0 auto}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:48px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+  h2 .n{color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px}
+  h3{font-size:17px;color:#fff;margin:20px 0 6px}
+  p{margin:9px 0;font-size:15px}
+  .lead{color:var(--mut);font-size:14px}
+  .big{background:linear-gradient(180deg,rgba(200,162,75,.10),transparent);border:1px solid rgba(200,162,75,.3);border-radius:16px;padding:24px;margin:16px 0;text-align:center}
+  .big .idea{font-size:23px;font-weight:700;color:var(--gold2);line-height:1.35;letter-spacing:-.3px}
+  .big .tag{color:var(--txt);font-size:15px;margin-top:12px;font-style:italic}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+  .card h3{margin-top:0}
+  .wound{border-left:3px solid var(--red)}
+  .quote{border-left:3px solid var(--gold);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0;font-style:italic;color:var(--gold2);margin:10px 0}
+  .ladder div{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+  .ladder .lvl{font-weight:800;color:var(--gold);min-width:74px;font-size:13px}
+  .ladder .d{font-size:14px}
+  .ladder .ex{color:var(--mut);font-size:13px;font-style:italic}
+  ol,ul{margin:8px 0 8px 4px}
+  li{margin:7px 0;font-size:14.5px;list-style:none;padding-left:20px;position:relative}
+  li:before{content:"›";position:absolute;left:0;color:var(--gold);font-weight:700}
+  ol{counter-reset:c}
+  ol li:before{content:counter(c);counter-increment:c;color:#0a0a0c;background:var(--gold);width:18px;height:18px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;top:3px;font-weight:800}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .stage{font-weight:800;font-size:11px;padding:3px 8px;border-radius:5px}
+  .tofu{background:rgba(91,168,214,.15);color:#5BA8D6}
+  .mofu{background:rgba(200,162,75,.15);color:var(--gold2)}
+  .bofu{background:rgba(214,112,91,.16);color:var(--red)}
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:50px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Mentoria Cirurgião Particular Premium</div>
+  <h1>Estratégia · 2º Desafio</h1>
+  <p class="sub">A espinha emocional do lançamento: a big idea, as feridas do cirurgião e os princípios da copy que acerta o coração.</p>
+</header>
+<div class="wrap">
+
+<h2>1 · A grande ideia</h2>
+<p class="lead">O 1º desafio falou "saia do convênio". É racional, é o que todo concorrente fala, e bate na carteira. Este aqui bate mais fundo — na identidade.</p>
+<div class="big">
+  <div class="idea">PERMISSÃO.</div>
+  <div class="tag">"Você não precisa escolher entre ser um bom médico e ser um médico próspero."</div>
+</div>
+<p>O cirurgião não está cansado de trabalhar. Ele está cansado de <b>não ser reconhecido pelo que vale</b>. Ele não precisa de mais um curso de marketing — ele precisa de <b>permissão</b>: permissão pra cobrar, pra aparecer, pra prosperar sem trair o chamado. Toda a campanha entrega essa permissão.</p>
+
+<h2>2 · O inimigo</h2>
+<p>Toda grande campanha tem um vilão. O nosso <b>não é o convênio</b> — é uma crença herdada:</p>
+<div class="quote">"Médico de verdade não cobra. Dinheiro é sujo. Quem ama a medicina não pensa em dinheiro."</div>
+<p>E o mais cruel: essa crença foi plantada pelas pessoas que ele mais admirava — os professores da faculdade, os mestres que ele mais respeitava. Por isso ela é tão forte. A campanha inteira existe pra <b>desarmar essa crença com honra</b>, não com agressividade. A gente não ataca o chamado dele. A gente liberta o chamado dele do voto de pobreza que enfiaram junto.</p>
+
+<h2>3 · As 4 feridas <span class="n">segmentação emocional (Pato · Urubu · Gavião · Águia)</span></h2>
+<p class="lead">Cada cirurgião está numa ferida diferente. O criativo certo nomeia a ferida exata antes de prometer qualquer coisa.</p>
+<div class="card wound">
+  <h3>🦆 Pato — a ferida da invisibilidade</h3>
+  <p>Excelente, dedicado, e <b>ninguém na cidade sabe que ele existe</b>. Conhecem ele pela lista do plano, pelo CRM. Ele acha que é normal porque olha pro lado e vê todos iguais. O ovo dele é 15x mais nutritivo — mas é a galinha que cacareja.</p>
+  <div class="quote">"Quantas vidas você deixou de abençoar porque teve receio de se apresentar?"</div>
+</div>
+<div class="card wound">
+  <h3>🦅 Urubu — a ferida da prisão dourada</h3>
+  <p>Agenda lotada, opera muito, e mesmo assim <b>o dinheiro cai e some — ele praticamente paga pra trabalhar</b>. Vive a narrativa "ano que vem eu saio do convênio". Passam 10, 20, 30 anos. O ano que vem nunca chega. É o mais perigoso: o sucesso aparente o anestesia.</p>
+  <div class="quote">"Há quantos anos você diz que ano que vem vai sair?"</div>
+</div>
+<div class="card wound">
+  <h3>🦉 Gavião — a ferida do potencial frustrado</h3>
+  <p>Já entendeu que merece mais, já tem pé no particular — mas <b>trava na hora do preço</b>, dá desconto, manda PDF, deixa a secretária fechar. Sabe voar, mas não conhece o campo. Já jogou dinheiro fora com agência de marketing.</p>
+  <div class="quote">"Você deixou o faturamento da sua clínica na mão de quem não paga os seus boletos."</div>
+</div>
+<div class="card wound">
+  <h3>🦅 Águia — a ferida do tempo (transversal)</h3>
+  <p>O que já chegou — mas mesmo ele carrega a ferida universal: <b>os anos que não voltam</b>. Os plantões, os aniversários perdidos, o filho que dormiu esperando. A campanha pra ele é sobre <b>previsibilidade e legado</b>, não sobre faturar mais.</p>
+  <div class="quote">"O dinheiro volta. O tempo com quem você ama, não."</div>
+</div>
+<p class="lead"><b>Foco da captação:</b> Pato → Urubu → Gavião (os que estão em dor). Águia entra como prova social e upsell de mastermind.</p>
+
+<h2>4 · Os 4 níveis de profundidade <span class="n">toda copy tem que chegar no nível 3 ou 4</span></h2>
+<p class="lead">O 1º desafio parou no nível 1-2. É por isso que pareceu anúncio. A copy nova começa no sintoma e <b>desce até a redenção</b>.</p>
+<div class="card ladder">
+  <div><span class="lvl">Nível 1<br>Sintoma</span><span class="d">"Opero muito e ganho pouco."<br><span class="ex">É o que ele fala. Não é o que dói.</span></span></div>
+  <div><span class="lvl">Nível 2<br>Custo</span><span class="d">"Perco meus filhos crescendo, minha saúde, meu casamento por uma conta que não fecha."<br><span class="ex">Aqui começa a doer.</span></span></div>
+  <div><span class="lvl">Nível 3<br>Identidade</span><span class="d">"Tenho vergonha de cobrar pelo que faço. Me ensinaram que isso é sujo."<br><span class="ex">Aqui ele se reconhece e baixa a guarda.</span></span></div>
+  <div><span class="lvl">Nível 4<br>Redenção</span><span class="d">"Posso honrar meu chamado E prosperar. Tenho permissão."<br><span class="ex">Aqui ele decide te seguir.</span></span></div>
+</div>
+
+<h2>5 · Princípios da copy emocional <span class="n">as 10 regras do banco</span></h2>
+<ol>
+  <li><b>Comece pela ferida, não pela solução.</b> Os 3 primeiros segundos são uma cena, não uma promessa.</li>
+  <li><b>Use o monólogo interno</b> — o que ele pensa às 23h no corredor vazio do hospital.</li>
+  <li><b>Detalhe sensorial específico</b> — o filho que dormiu esperando, o jaleco amassado, o plantão de 12h. Específico emociona; genérico escorrega.</li>
+  <li><b>Nomeie a vergonha em voz alta.</b> "Você tem vergonha de cobrar." Ele nunca ouviu ninguém dizer isso.</li>
+  <li><b>Honre o chamado antes de falar de dinheiro.</b> Sempre. Medicina é sacerdócio — e sacerdócio merece prosperar.</li>
+  <li><b>Número é prova, história é emoção.</b> Use os dois: a história abre o peito, o número fecha a lógica.</li>
+  <li><b>Termine em permissão, não em pressão.</b> "Você merece" converte mais que "últimas vagas" pra esse público.</li>
+  <li><b>Fale com UM cirurgião</b>, não com "os cirurgiões". Sempre "você".</li>
+  <li><b>A dupla é a prova viva:</b> o vendedor que respeita o médico + o médico que venceu. Mostre os dois papéis.</li>
+  <li><b>Verdade crua, sem floreio.</b> Paciente — e cirurgião — é cão farejador. Mentira cheira mal.</li>
+</ol>
+
+<h2>6 · Arquitetura de funil <span class="n">os formatos por etapa</span></h2>
+<p class="lead">Nem todo criativo serve pra mesma coisa. Uns param o scroll e geram identificação; outros aprofundam o desejo; outros convertem em inscrição.</p>
+<table>
+  <tr><th>Etapa</th><th>Função</th><th>Formatos</th></tr>
+  <tr><td><span class="stage tofu">TOPO</span></td><td>Parar o scroll, gerar identificação, construir público</td><td>Contraintuitivo · Maior Erro · Identidade/feridas · Janela descontraída</td></tr>
+  <tr><td><span class="stage mofu">MEIO</span></td><td>Aprofundar desejo, educar, provar</td><td>Matemática · Ranking · Instagram · Tutorial de Pitch · Cases</td></tr>
+  <tr><td><span class="stage bofu">FUNDO</span></td><td>Converter em inscrição no desafio</td><td>Autoridade/Promessa · Direto (pra quem/o quê) · Inverso</td></tr>
+</table>
+<p class="lead">Proporção sugerida: <b>50% topo · 30% meio · 20% fundo</b>. Topo gera volume barato; fundo converte o público aquecido.</p>
+
+<footer>
+  Estratégia · 2º Desafio Cirurgião Particular Premium · v2 · 21/05/2026<br>
+  Patrick Suyti + Dr. Mateus Jeronimo
+</footer>
+</div>
+</body>
+</html>
